@@ -423,8 +423,6 @@ function ProgressBar({ progress }: { progress: number }) {
 
 /* ─── SECTION: ABOUT ────────────────────────────────────────────────── */
 function SectionAbout() {
-  const [polaroidHovered, setPolaroidHovered] = useState(false)
-
   return (
     <section
       id="about"
@@ -440,208 +438,140 @@ function SectionAbout() {
         padding: '0 24px', position: 'relative', zIndex: 10,
       }}>
 
-        {/* ── Responsive grid: stacks on mobile, side-by-side on desktop ── */}
+        {/* ── Centered text layout (no images/frames) ── */}
         <div style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
-          gap: '48px',
+          display: 'flex',
+          flexDirection: 'column',
           alignItems: 'center',
+          justifyContent: 'center',
         }}>
 
-          {/* LEFT — text */}
-          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center' }}>
-
-            <div className="reveal delay-100" style={{ marginBottom: '16px', width: '100%', display: 'flex', justifyContent: 'center' }}>
-              <h1 style={{
-                fontFamily: "'Cormorant Garamond', serif",
-                fontWeight: 500,
-                fontSize: 'clamp(1.8rem, 5vw, 3.5rem)',
-                lineHeight: 1.1,
-                letterSpacing: '-0.01em',
-                color: 'var(--text)',
-                margin: 0,
-              }}>
-                Angel Benit Veronica J.
-              </h1>
-            </div>
-
-            {/* Magazine-style Subtitle with Flanking Ornaments */}
-            <div className="reveal delay-200" style={{
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              gap: '12px',
-              width: '100%',
-              maxWidth: '600px',
-              marginBottom: '32px'
-            }}>
-              <div style={{ flex: 1, height: '1px', background: 'rgba(160,112,80,0.4)' }} />
-              <span style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: '1.2rem', color: 'var(--gold)', lineHeight: 1 }}>⚜</span>
-              <span style={{
-                fontFamily: 'Manrope, sans-serif',
-                fontSize: 'clamp(9px, 1vw, 12px)',
-                fontWeight: 600,
-                letterSpacing: '0.18em',
-                textTransform: 'uppercase',
-                color: 'var(--gold-dim)',
-                whiteSpace: 'nowrap',
-                padding: '0 4px'
-              }}>
-                Data Analytics & Business Intelligence Enthusiast
-              </span>
-              <span style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: '1.2rem', color: 'var(--gold)', lineHeight: 1 }}>⚜</span>
-              <div style={{ flex: 1, height: '1px', background: 'rgba(160,112,80,0.4)' }} />
-            </div>
-
-            <p className="reveal delay-400" style={{
+          <div className="reveal delay-100" style={{ marginBottom: '16px', width: '100%', display: 'flex', justifyContent: 'center' }}>
+            <h1 style={{
               fontFamily: "'Cormorant Garamond', serif",
-              fontWeight: 400,
-              fontSize: 'clamp(1.05rem, 2vw, 1.45rem)',
-              lineHeight: 1.75,
-              letterSpacing: '0.03em',
-              color: 'var(--text-dim)',
-              maxWidth: '540px',
-              marginBottom: '36px',
+              fontWeight: 500,
+              fontSize: 'clamp(2rem, 6vw, 4.2rem)',
+              lineHeight: 1.1,
+              letterSpacing: '-0.01em',
+              color: 'var(--text)',
+              margin: 0,
+              textAlign: 'center',
             }}>
-              Bridging the gap between raw data and business strategy. I translate complex numbers into clear, actionable insights with the precision of a scientist and the eye of a designer.
-            </p>
-
-            {/* Skill tags */}
-            <div className="reveal delay-500" style={{
-              display: 'flex', flexWrap: 'wrap', gap: '10px',
-              justifyContent: 'center', marginBottom: '40px',
-            }}>
-              {SKILLS.map(tag => (
-                <span
-                  key={tag}
-                  style={{
-                    fontFamily: 'Manrope, sans-serif',
-                    fontSize: 'clamp(11px, 1.2vw, 13px)',
-                    fontWeight: 500,
-                    letterSpacing: '0.18em',
-                    textTransform: 'uppercase',
-                    padding: '8px 18px',
-                    border: '0.5px solid rgba(139, 99, 72, 0.4)',
-                    color: 'var(--text-dim)',
-                    background: 'transparent',
-                    transition: 'all 0.3s ease',
-                    cursor: 'pointer',
-                  }}
-                  onMouseEnter={e => {
-                    e.currentTarget.style.backgroundColor = '#2A1B18'
-                    e.currentTarget.style.color = '#EDE0D6'
-                    e.currentTarget.style.borderColor = 'var(--gold)'
-                  }}
-                  onMouseLeave={e => {
-                    e.currentTarget.style.backgroundColor = 'transparent'
-                    e.currentTarget.style.color = 'var(--text-dim)'
-                    e.currentTarget.style.borderColor = 'rgba(139, 99, 72, 0.4)'
-                  }}
-                >
-                  {tag}
-                </span>
-              ))}
-            </div>
-
-            {/* Contact links */}
-            <div className="reveal delay-600" style={{
-              display: 'flex', flexWrap: 'wrap',
-              justifyContent: 'center', alignItems: 'center', gap: '20px',
-            }}>
-              {[
-                { label: 'angelvbenit@gmail.com', href: 'https://mail.google.com/mail/?view=cm&to=angelvbenit@gmail.com' },
-                { label: 'LinkedIn ↗', href: 'https://linkedin.com/in/angelvbenit/' },
-                { label: 'Medium ↗', href: 'https://medium.com/@angelvbenit' },
-                { label: 'GitHub ↗', href: 'https://github.com/angelvbenit' },
-              ].map((l, i) => (
-                <a
-                  key={i}
-                  href={l.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  style={{
-                    fontFamily: 'JetBrains Mono, monospace',
-                    fontSize: 'clamp(10px, 1.1vw, 11px)',
-                    fontWeight: 600,
-                    letterSpacing: '0.18em',
-                    textTransform: 'uppercase',
-                    color: 'var(--gold-dim)',
-                    textDecoration: 'none',
-                    transition: 'color 0.3s',
-                  }}
-                  onMouseEnter={e => (e.currentTarget.style.color = 'var(--gold-bright)')}
-                  onMouseLeave={e => (e.currentTarget.style.color = 'var(--gold-dim)')}
-                >
-                  {l.label}
-                </a>
-              ))}
-            </div>
+              Angel Benit Veronica J.
+            </h1>
           </div>
 
-          {/* RIGHT — Monogram Crest with hover rotate */}
-          <div
-            className="reveal delay-300 polaroid-wrapper"
-            style={{ display: 'flex', justifyContent: 'center', alignItems: 'center' }}
-          >
-            <div
-              onMouseEnter={() => setPolaroidHovered(true)}
-              onMouseLeave={() => setPolaroidHovered(false)}
-              style={{
-                position: 'relative',
-                padding: '16px 16px 50px 16px',
-                background: '#FDFCF0',
-                boxShadow: polaroidHovered
-                  ? '0 40px 80px -12px rgba(42, 27, 24, 0.22), 0 12px 24px -5px rgba(0,0,0,0.1)'
-                  : '0 30px 60px -12px rgba(42, 27, 24, 0.15), 0 8px 16px -5px rgba(0,0,0,0.08)',
-                borderRadius: '2px',
-                transform: polaroidHovered ? 'rotate(0deg) translateY(-4px)' : 'rotate(1deg)',
-                transition: 'transform 0.5s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.5s ease',
-                cursor: 'default',
-                maxWidth: '300px',
-                width: '100%',
-              }}
-            >
-              <div style={{
-                position: 'relative',
-                width: '100%',
-                paddingBottom: '130%', /* aspect ratio ~3:4 */
-                overflow: 'hidden',
-                border: '1px solid rgba(0,0,0,0.04)',
-              }}>
-                {/* Monogram Crest Base */}
-                <div style={{
-                  position: 'absolute',
-                  top: 0, left: 0, right: 0, bottom: 0,
-                  border: '1px solid rgba(139, 99, 72, 0.25)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  background: '#FAF9F2',
-                  margin: '12px'
-                }}>
-                  {/* Inner decorative border */}
-                  <div style={{
-                    position: 'absolute',
-                    inset: '6px',
-                    border: '1px solid rgba(139, 99, 72, 0.12)',
-                  }} />
-                  {/* Ornate AVB */}
-                  <span style={{
-                    fontFamily: "'Cormorant Garamond', serif",
-                    fontSize: 'clamp(3.5rem, 6vw, 4.8rem)',
-                    fontWeight: 400,
-                    letterSpacing: '-0.03em',
-                    background: 'linear-gradient(135deg, #8B6348 0%, #D4A373 50%, #6E4933 100%)',
-                    WebkitBackgroundClip: 'text',
-                    WebkitTextFillColor: 'transparent',
-                    filter: 'drop-shadow(0px 4px 12px rgba(139, 99, 72, 0.15))',
-                    userSelect: 'none'
-                  }}>
-                    AVB
-                  </span>
-                </div>
-              </div>
-            </div>
+          {/* Magazine-style Subtitle with Flanking Ornaments */}
+          <div className="reveal delay-200" style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            gap: '12px',
+            width: '100%',
+            maxWidth: '680px',
+            marginBottom: '36px'
+          }}>
+            <div style={{ flex: 1, height: '1px', background: 'rgba(160,112,80,0.4)' }} />
+            <span style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: '1.2rem', color: 'var(--gold)', lineHeight: 1 }}>⚜</span>
+            <span style={{
+              fontFamily: 'Manrope, sans-serif',
+              fontSize: 'clamp(10px, 1.2vw, 13px)',
+              fontWeight: 600,
+              letterSpacing: '0.18em',
+              textTransform: 'uppercase',
+              color: 'var(--gold-dim)',
+              whiteSpace: 'nowrap',
+              padding: '0 6px'
+            }}>
+              Data Analytics & Business Intelligence Enthusiast
+            </span>
+            <span style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: '1.2rem', color: 'var(--gold)', lineHeight: 1 }}>⚜</span>
+            <div style={{ flex: 1, height: '1px', background: 'rgba(160,112,80,0.4)' }} />
+          </div>
+
+          <p className="reveal delay-400" style={{
+            fontFamily: "'Cormorant Garamond', serif",
+            fontWeight: 400,
+            fontSize: 'clamp(1.1rem, 2.2vw, 1.55rem)',
+            lineHeight: 1.75,
+            letterSpacing: '0.03em',
+            color: 'var(--text-dim)',
+            maxWidth: '680px',
+            marginBottom: '42px',
+            textAlign: 'center',
+          }}>
+            Bridging the gap between raw data and business strategy. I translate complex numbers into clear, actionable insights with the precision of a scientist and the eye of a designer.
+          </p>
+
+          {/* Skill tags */}
+          <div className="reveal delay-500" style={{
+            display: 'flex', flexWrap: 'wrap', gap: '12px',
+            justifyContent: 'center', marginBottom: '48px', maxWidth: '800px',
+          }}>
+            {SKILLS.map(tag => (
+              <span
+                key={tag}
+                style={{
+                  fontFamily: 'Manrope, sans-serif',
+                  fontSize: 'clamp(11px, 1.2vw, 13px)',
+                  fontWeight: 500,
+                  letterSpacing: '0.18em',
+                  textTransform: 'uppercase',
+                  padding: '10px 20px',
+                  border: '0.5px solid rgba(139, 99, 72, 0.4)',
+                  color: 'var(--text-dim)',
+                  background: 'transparent',
+                  transition: 'all 0.3s ease',
+                  cursor: 'pointer',
+                }}
+                onMouseEnter={e => {
+                  e.currentTarget.style.backgroundColor = '#2A1B18'
+                  e.currentTarget.style.color = '#EDE0D6'
+                  e.currentTarget.style.borderColor = 'var(--gold)'
+                }}
+                onMouseLeave={e => {
+                  e.currentTarget.style.backgroundColor = 'transparent'
+                  e.currentTarget.style.color = 'var(--text-dim)'
+                  e.currentTarget.style.borderColor = 'rgba(139, 99, 72, 0.4)'
+                }}
+              >
+                {tag}
+              </span>
+            ))}
+          </div>
+
+          {/* Contact links */}
+          <div className="reveal delay-600" style={{
+            display: 'flex', flexWrap: 'wrap',
+            justifyContent: 'center', alignItems: 'center', gap: '24px',
+          }}>
+            {[
+              { label: 'angelvbenit@gmail.com', href: 'https://mail.google.com/mail/?view=cm&to=angelvbenit@gmail.com' },
+              { label: 'LinkedIn ↗', href: 'https://linkedin.com/in/angelvbenit/' },
+              { label: 'Medium ↗', href: 'https://medium.com/@angelvbenit' },
+              { label: 'GitHub ↗', href: 'https://github.com/angelvbenit' },
+            ].map((l, i) => (
+              <a
+                key={i}
+                href={l.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{
+                  fontFamily: 'JetBrains Mono, monospace',
+                  fontSize: 'clamp(11px, 1.2vw, 12px)',
+                  fontWeight: 600,
+                  letterSpacing: '0.18em',
+                  textTransform: 'uppercase',
+                  color: 'var(--gold-dim)',
+                  textDecoration: 'none',
+                  transition: 'color 0.3s',
+                }}
+                onMouseEnter={e => (e.currentTarget.style.color = 'var(--gold-bright)')}
+                onMouseLeave={e => (e.currentTarget.style.color = 'var(--gold-dim)')}
+              >
+                {l.label}
+              </a>
+            ))}
           </div>
 
         </div>
@@ -1071,7 +1001,6 @@ function SectionExperience() {
 function SectionPersonal() {
   const artworks = Array.from({ length: 10 }, (_, i) => ({ src: `/artwork/art${i + 1}.jpg`, index: i + 1 }))
   const [lightboxImg, setLightboxImg] = useState<string | null>(null)
-  const [personalPolaroidHovered, setPersonalPolaroidHovered] = useState(false)
 
   return (
     <section id="personal" className="section-full" style={{ padding: '20px 0 80px', position: 'relative' }}>
@@ -1084,83 +1013,27 @@ function SectionPersonal() {
             display: 'grid',
             gridTemplateColumns: '1fr 1.5fr',
             gap: '64px',
-            alignItems: 'start',
+            alignItems: 'center', // Aligns items vertically in the middle
             marginBottom: '72px',
           }}
         >
-          {/* ── LEFT: heading + Secondary Monogram ── */}
-          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '36px' }}>
+          {/* ── LEFT: heading only (vertically middle, horizontally left aligned) ── */}
+          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }}>
             <h2 style={{
               fontFamily: "'Cormorant Garamond', serif",
               fontWeight: 700,
               fontSize: 'clamp(2.4rem, 5vw, 4.2rem)',
               lineHeight: 0.95,
               color: 'var(--text)',
-              textAlign: 'center',
+              textAlign: 'left',
             }}>
               Beyond<br />
               <em style={{ fontStyle: 'italic', color: 'var(--gold)', fontWeight: 400 }}>the data.</em> 🤍
             </h2>
-
-            {/* Smaller Monogram Crest */}
-            <div
-              onMouseEnter={() => setPersonalPolaroidHovered(true)}
-              onMouseLeave={() => setPersonalPolaroidHovered(false)}
-              style={{
-                position: 'relative',
-                padding: '12px 12px 40px 12px',
-                background: '#FDFCF0',
-                boxShadow: personalPolaroidHovered
-                  ? '0 36px 72px -12px rgba(42, 27, 24, 0.22), 0 10px 20px -5px rgba(0,0,0,0.1)'
-                  : '0 24px 56px -12px rgba(42, 27, 24, 0.18), 0 7px 14px -5px rgba(0,0,0,0.08)',
-                borderRadius: '2px',
-                transform: personalPolaroidHovered ? 'rotate(0deg) translateY(-4px)' : 'rotate(-0.8deg)',
-                transition: 'transform 0.5s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.5s ease',
-                maxWidth: '240px',
-                width: '100%',
-              }}
-            >
-              <div style={{
-                position: 'relative',
-                width: '100%',
-                paddingBottom: '125%',
-                overflow: 'hidden',
-                border: '1px solid rgba(0,0,0,0.04)',
-              }}>
-                <div style={{
-                  position: 'absolute',
-                  top: 0, left: 0, right: 0, bottom: 0,
-                  border: '1px solid rgba(139, 99, 72, 0.25)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  background: '#FAF9F2',
-                  margin: '10px'
-                }}>
-                  <div style={{
-                    position: 'absolute',
-                    inset: '5px',
-                    border: '1px solid rgba(139, 99, 72, 0.12)',
-                  }} />
-                  <span style={{
-                    fontFamily: "'Cormorant Garamond', serif",
-                    fontSize: 'clamp(3rem, 5vw, 4rem)',
-                    fontWeight: 400,
-                    background: 'linear-gradient(135deg, #8B6348 0%, #D4A373 50%, #6E4933 100%)',
-                    WebkitBackgroundClip: 'text',
-                    WebkitTextFillColor: 'transparent',
-                    filter: 'drop-shadow(0px 4px 12px rgba(139, 99, 72, 0.15))',
-                    userSelect: 'none'
-                  }}>
-                    A
-                  </span>
-                </div>
-              </div>
-            </div>
           </div>
 
           {/* ── RIGHT: bio paragraphs ── */}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '22px', paddingTop: '8px' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '22px' }}>
             <p style={{ fontFamily: 'Manrope, sans-serif', fontSize: 'clamp(14px, 1.5vw, 16px)', lineHeight: 1.95, fontWeight: 400, color: 'var(--text-dim)' }}>
               I truly believe that precision in thought creates so much elegance in action. Data is my favourite instrument, but curiosity is always my conductor. When I'm stepping away from SQL queries, Excel, and Power BI dashboards, you'll usually find me sketching graphite portraits, bringing the same thoughtful, unhurried attention to detail to my art as I do to a well-reasoned business analysis.
             </p>
@@ -1389,10 +1262,6 @@ export default function Home() {
         @media (max-width: 640px) {
           #about > div > div {
             grid-template-columns: 1fr !important;
-          }
-          /* Polaroid fills more width on mobile */
-          #about .polaroid-wrapper {
-            max-width: 260px !important;
           }
         }
  
