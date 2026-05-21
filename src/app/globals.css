@@ -1,0 +1,153 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Manrope:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400&family=Great+Vibes&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Design tokens — INVERTED palette ────────────────── */
+:root {  
+  --bg:           #EDE0D6;  
+  --bg-panel:     #E0CEBD;  
+  --bg-card:      #D8C4B0;  
+  --text:         #2A1B18;  
+  --text-dim:     #5B3B34;  
+  --text-muted:   #7A5048;  
+  --gold:         #8B6348;  
+  --gold-bright:  #A07050;  
+  --gold-dim:     #B89070;  
+  --border:       #C8AD98;  
+}
+
+/* ─── Reset ─────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 18px; }
+body {  
+  background-color: var(--bg);  
+  color: var(--text);  
+  font-family: 'Manrope', sans-serif;  
+  font-weight: 400;  
+  overflow-x: hidden;  
+  -webkit-font-smoothing: antialiased;  
+}
+
+/* ─── Ultra-Fine Paper Grain Overlay (Applied Everywhere) ─── */
+.luxury-grain-root::before {
+  content: '';
+  position: fixed; 
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150'%3E%3Cfilter id='paperNoise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23paperNoise)' opacity='0.045'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9998;
+}
+
+/* ─── Pulsing Aurora Blurry Blobs ───────────────────── */
+.aurora-blob {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(140px);
+  pointer-events: none;
+  z-index: 1;
+  mix-blend-mode: multiply;
+  opacity: 0.45;
+  animation: auroraPulse 12s ease-in-out infinite alternate;
+}
+
+.blush-orb {
+  width: 550px;
+  height: 550px;
+  top: -10%;
+  left: -5%;
+  background: #E8C5C8; /* Muted Blush */
+}
+
+.terracotta-orb {
+  width: 600px;
+  height: 600px;
+  bottom: -15%;
+  right: -5%;
+  background: #D9A08B; /* Soft Terracotta */
+  animation-delay: -4s;
+}
+
+.champagne-orb {
+  width: 500px;
+  height: 500px;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: #F4E3D7; /* Warm Champagne Gold Glow */
+  animation-delay: -8s;
+}
+
+@keyframes auroraPulse {
+  0% {
+    transform: translate(0px, 0px) scale(1);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translate(40px, -60px) scale(1.15);
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate(-30px, 30px) scale(0.9);
+    opacity: 0.4;
+  }
+}
+
+/* ─── Scrollbar ──────────────────────────────────────── */
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: var(--gold); }
+
+/* ─── Selection ─────────────────────────────────────── */
+::selection { background: rgba(139,99,72,0.15); color: var(--gold-bright); }
+
+/* ─── Section base ───────────────────────────────────── */
+.section-full {  
+  min-height: 100vh;  
+  position: relative;
+}
+
+/* ─── Reveal Animations ───────────────────────────────── */
+@keyframes fadeUp {  
+  from { opacity: 0; transform: translateY(32px); }  
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes float {  
+  0%, 100% { transform: translateY(0px); }  
+  50%       { transform: translateY(-6px); }
+}
+@keyframes pulse-gold {  
+  0%, 100% { opacity: 0.4; }  
+  50%       { opacity: 1; }
+}
+
+.anim-fade-up   { animation: fadeUp 0.9s cubic-bezier(0.16,1,0.3,1) forwards; }
+.anim-float     { animation: float 3.5s ease-in-out infinite; }
+.anim-pulse     { animation: pulse-gold 2.5s ease-in-out infinite; }
+.delay-100 { animation-delay: 0.1s; }
+.delay-200 { animation-delay: 0.2s; }
+.delay-300 { animation-delay: 0.3s; }
+.delay-400 { animation-delay: 0.4s; }
+.delay-500 { animation-delay: 0.5s; }
+.delay-600 { animation-delay: 0.6s; }
+.delay-700 { animation-delay: 0.7s; }
+.delay-800 { animation-delay: 0.8s; }
+.reveal { opacity: 0; }
+
+/* ─── Gold rule ──────────────────────────────────────── */
+.rule-gold {  
+  height: 1px;  
+  background: linear-gradient(90deg, transparent, var(--gold-dim), transparent);
+}
+
+/* ─── Hover shimmer ──────────────────────────────────── */
+.card-shimmer { position: relative; overflow: hidden; }
+.card-shimmer::after {  
+  content: '';  
+  position: absolute; inset: 0;  
+  background: linear-gradient(135deg, transparent 40%, rgba(139,99,72,0.04) 60%, transparent 80%);  
+  opacity: 0;  
+  transition: opacity 0.5s;
+}
+.card-shimmer:hover::after { opacity: 1; }
