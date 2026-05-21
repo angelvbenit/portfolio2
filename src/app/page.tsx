@@ -271,7 +271,7 @@ function Nav({ active }: { active: string }) {
         height: '72px', display: 'flex', alignItems: 'center', justifyContent: 'flex-end',
       }}>
         {/* Desktop nav */}
-        <ul style={{ display: 'flex', alignItems: 'center', gap: '36px', listStyle: 'none' }} className="hidden md:flex">
+        <ul style={{ alignItems: 'center', gap: '36px', listStyle: 'none' }} className="hidden md:flex">
           {NAV_ITEMS.map(item => {
             const isActive = active === item.id
             return (
