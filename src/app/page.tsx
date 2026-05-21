@@ -451,7 +451,7 @@ function SectionAbout() {
           {/* LEFT — text */}
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center' }}>
 
-            <div className="reveal delay-100" style={{ marginBottom: '24px', width: '100%', display: 'flex', justifyContent: 'center' }}>
+            <div className="reveal delay-100" style={{ marginBottom: '16px', width: '100%', display: 'flex', justifyContent: 'center' }}>
               <h1 style={{
                 fontFamily: "'Cormorant Garamond', serif",
                 fontWeight: 500,
@@ -465,7 +465,33 @@ function SectionAbout() {
               </h1>
             </div>
 
-            <div className="reveal delay-300 rule-gold" style={{ width: '100%', maxWidth: '440px', marginBottom: '32px' }} />
+            {/* Magazine-style Subtitle with Flanking Ornaments */}
+            <div className="reveal delay-200" style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: '12px',
+              width: '100%',
+              maxWidth: '600px',
+              marginBottom: '32px'
+            }}>
+              <div style={{ flex: 1, height: '1px', background: 'rgba(160,112,80,0.4)' }} />
+              <span style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: '1.2rem', color: 'var(--gold)', lineHeight: 1 }}>⚜</span>
+              <span style={{
+                fontFamily: 'Manrope, sans-serif',
+                fontSize: 'clamp(9px, 1vw, 12px)',
+                fontWeight: 600,
+                letterSpacing: '0.18em',
+                textTransform: 'uppercase',
+                color: 'var(--gold-dim)',
+                whiteSpace: 'nowrap',
+                padding: '0 4px'
+              }}>
+                Data Analytics & Business Intelligence Enthusiast
+              </span>
+              <span style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: '1.2rem', color: 'var(--gold)', lineHeight: 1 }}>⚜</span>
+              <div style={{ flex: 1, height: '1px', background: 'rgba(160,112,80,0.4)' }} />
+            </div>
 
             <p className="reveal delay-400" style={{
               fontFamily: "'Cormorant Garamond', serif",
@@ -552,14 +578,9 @@ function SectionAbout() {
             </div>
           </div>
 
-          {/* RIGHT — Polaroid photo with hover rotate */}
-          {/*
-            Save your photo to: /public/me/photo.jpeg
-            Supported formats: .jpg .jpeg .png .webp
-            Change "photo.jpeg" below if your filename differs.
-          */}
+          {/* RIGHT — Monogram Crest with hover rotate */}
           <div
-            className="reveal delay-300"
+            className="reveal delay-300 polaroid-wrapper"
             style={{ display: 'flex', justifyContent: 'center', alignItems: 'center' }}
           >
             <div
@@ -587,13 +608,38 @@ function SectionAbout() {
                 overflow: 'hidden',
                 border: '1px solid rgba(0,0,0,0.04)',
               }}>
-                <Image
-                  src="/me/photo.jpeg"
-                  alt="Angel Benit Veronica J."
-                  fill
-                  style={{ objectFit: 'cover', objectPosition: 'center top' }}
-                  priority
-                />
+                {/* Monogram Crest Base */}
+                <div style={{
+                  position: 'absolute',
+                  top: 0, left: 0, right: 0, bottom: 0,
+                  border: '1px solid rgba(139, 99, 72, 0.25)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  background: '#FAF9F2',
+                  margin: '12px'
+                }}>
+                  {/* Inner decorative border */}
+                  <div style={{
+                    position: 'absolute',
+                    inset: '6px',
+                    border: '1px solid rgba(139, 99, 72, 0.12)',
+                  }} />
+                  {/* Ornate AVB */}
+                  <span style={{
+                    fontFamily: "'Cormorant Garamond', serif",
+                    fontSize: 'clamp(3.5rem, 6vw, 4.8rem)',
+                    fontWeight: 400,
+                    letterSpacing: '-0.03em',
+                    background: 'linear-gradient(135deg, #8B6348 0%, #D4A373 50%, #6E4933 100%)',
+                    WebkitBackgroundClip: 'text',
+                    WebkitTextFillColor: 'transparent',
+                    filter: 'drop-shadow(0px 4px 12px rgba(139, 99, 72, 0.15))',
+                    userSelect: 'none'
+                  }}>
+                    AVB
+                  </span>
+                </div>
               </div>
             </div>
           </div>
@@ -1023,7 +1069,6 @@ function SectionExperience() {
 
 /* ─── SECTION: PERSONAL ─────────────────────────────────────────────── */
 function SectionPersonal() {
-  // Updated to 10 artworks — save art9.jpg and art10.jpg to /public/artwork/
   const artworks = Array.from({ length: 10 }, (_, i) => ({ src: `/artwork/art${i + 1}.jpg`, index: i + 1 }))
   const [lightboxImg, setLightboxImg] = useState<string | null>(null)
   const [personalPolaroidHovered, setPersonalPolaroidHovered] = useState(false)
@@ -1033,15 +1078,6 @@ function SectionPersonal() {
       <SectionLabel label="Personal" />
       <div style={{ maxWidth: '1280px', margin: '0 auto', padding: '0 24px', position: 'relative', zIndex: 10 }}>
 
-        {/*
-          ── "Beyond the data" layout ──────────────────────────────────
-          LEFT half:  heading + polaroid photo stacked vertically
-          RIGHT half: three bio paragraphs
-          On mobile both columns stack into one.
-
-          Save your personal photo to: /public/me/personal.jpg
-          (change the src below if your filename differs)
-        */}
         <div
           className="reveal"
           style={{
@@ -1052,7 +1088,7 @@ function SectionPersonal() {
             marginBottom: '72px',
           }}
         >
-          {/* ── LEFT: heading + polaroid, centred within the column ── */}
+          {/* ── LEFT: heading + Secondary Monogram ── */}
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '36px' }}>
             <h2 style={{
               fontFamily: "'Cormorant Garamond', serif",
@@ -1066,7 +1102,7 @@ function SectionPersonal() {
               <em style={{ fontStyle: 'italic', color: 'var(--gold)', fontWeight: 400 }}>the data.</em> 🤍
             </h2>
 
-            {/* Polaroid photo */}
+            {/* Smaller Monogram Crest */}
             <div
               onMouseEnter={() => setPersonalPolaroidHovered(true)}
               onMouseLeave={() => setPersonalPolaroidHovered(false)}
@@ -1080,7 +1116,6 @@ function SectionPersonal() {
                 borderRadius: '2px',
                 transform: personalPolaroidHovered ? 'rotate(0deg) translateY(-4px)' : 'rotate(-0.8deg)',
                 transition: 'transform 0.5s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.5s ease',
-                // Smaller than the About polaroid — fits neatly under the heading
                 maxWidth: '240px',
                 width: '100%',
               }}
@@ -1092,12 +1127,34 @@ function SectionPersonal() {
                 overflow: 'hidden',
                 border: '1px solid rgba(0,0,0,0.04)',
               }}>
-                <Image
-                  src="/me/personal.jpg"
-                  alt="Angel Benit Veronica J."
-                  fill
-                  style={{ objectFit: 'cover', objectPosition: 'center top' }}
-                />
+                <div style={{
+                  position: 'absolute',
+                  top: 0, left: 0, right: 0, bottom: 0,
+                  border: '1px solid rgba(139, 99, 72, 0.25)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  background: '#FAF9F2',
+                  margin: '10px'
+                }}>
+                  <div style={{
+                    position: 'absolute',
+                    inset: '5px',
+                    border: '1px solid rgba(139, 99, 72, 0.12)',
+                  }} />
+                  <span style={{
+                    fontFamily: "'Cormorant Garamond', serif",
+                    fontSize: 'clamp(3rem, 5vw, 4rem)',
+                    fontWeight: 400,
+                    background: 'linear-gradient(135deg, #8B6348 0%, #D4A373 50%, #6E4933 100%)',
+                    WebkitBackgroundClip: 'text',
+                    WebkitTextFillColor: 'transparent',
+                    filter: 'drop-shadow(0px 4px 12px rgba(139, 99, 72, 0.15))',
+                    userSelect: 'none'
+                  }}>
+                    A
+                  </span>
+                </div>
               </div>
             </div>
           </div>
@@ -1134,14 +1191,9 @@ function SectionPersonal() {
           </div>
         </div>
 
-        {/* Artwork grid — 10 pieces, 5-col on desktop, 2-col on mobile */}
+        {/* Artwork grid */}
         <div className="reveal">
           <h4 style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: 'clamp(1.4rem, 2.5vw, 2.2rem)', fontWeight: 700, color: 'var(--text)', marginBottom: '28px', textAlign: 'center' }}>Portraits & Fine Art Portfolio</h4>
-          {/*
-            Add artwork images to /public/artwork/
-            Name them: art1.jpg, art2.jpg ... art10.jpg
-            Clicking any image opens it in a lightbox
-          */}
           <div style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(auto-fill, minmax(180px, 1fr))',
@@ -1216,7 +1268,6 @@ function SectionPersonal() {
     </section>
   )
 }
-
 
 /* ─── SECTION: CONTACT ──────────────────────────────────────────────── */
 function SectionContact() {
