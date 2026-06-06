@@ -42,19 +42,19 @@ const CERTIFICATIONS = [
 
 const PROJECTS = [
   {
-    title: 'Global Restaurant Analytics Dashboard',
-    tag: 'Business Analytics · BI · Power BI',
+    title: 'Zomato Global Restaurant Analytics',
+    tag: 'SQL · Excel · Power BI · Tableau',
     year: 'May 2026',
-    type: 'Zomato Network',
+    type: 'End-to-End Multi-Tool Analysis',
     image: '/projects/project2.gif',
     link: 'https://github.com/angelvbenit/zomato-analytics',
     bullets: [
-      'Engineered a multi-source ETL pipeline & Star Schema in Power Query; normalised tables, cleaned nulls, built a DAX-driven Calendar dimension.',
-      'Developed CALCULATE, DIVIDE & complex SWITCH measures for dynamic price buckets and engagement metrics.',
-      'Designed a dark-theme 2-page UI with KPI ribbon, geospatial maps & scatter plots decoupling restaurant pricing from user engagement.',
-      'Tools used across the project: Power BI · Power Query · DAX · Python · SQL · Tableau · Star Schema · ETL.',
+      'Comprehensive end-to-end analysis of 9,551 restaurants across 15 countries using four industry-standard tools: Advanced Excel, MySQL, Power BI, and Tableau — each tackling the same dataset from a different analytical angle.',
+      'Built a Star Schema data model in Power BI with full ETL via Power Query; normalised 15+ currencies to USD, reconstructed split date columns, and authored advanced DAX measures including Price Buckets, % Table Booking, and Financial Year time intelligence.',
+      'Wrote structured MySQL queries for relational exploration: top-rated restaurants by votes, city-level aggregations, average price rankings, and RANK() window functions for competitive benchmarking.',
+      'Designed an interactive Tableau dashboard (live on Tableau Public) and an Excel pivot dashboard — both tracking KPIs: 2.89 avg rating, $10.09 avg cost, 25.66% online delivery adoption, and 12.12% table booking rate.',
     ],
-    stack: ['Power BI', 'Power Query', 'DAX', 'Python', 'SQL', 'Tableau', 'Star Schema', 'ETL'],
+    stack: ['MySQL', 'Advanced Excel', 'Power BI', 'DAX', 'Power Query', 'Tableau', 'Star Schema', 'ETL'],
   },
   {
     title: 'UK Supply Chain Disruption Tracker',
