@@ -42,6 +42,21 @@ const CERTIFICATIONS = [
 
 const PROJECTS = [
   {
+    title: 'Global Restaurant Analytics Dashboard',
+    tag: 'Business Analytics · BI · Power BI',
+    year: 'May 2026',
+    type: 'Zomato Network',
+    image: '/projects/project2.gif',
+    link: 'https://github.com/angelvbenit/zomato-analytics',
+    bullets: [
+      'Engineered a multi-source ETL pipeline & Star Schema in Power Query; normalised tables, cleaned nulls, built a DAX-driven Calendar dimension.',
+      'Developed CALCULATE, DIVIDE & complex SWITCH measures for dynamic price buckets and engagement metrics.',
+      'Designed a dark-theme 2-page UI with KPI ribbon, geospatial maps & scatter plots decoupling restaurant pricing from user engagement.',
+      'Tools used across the project: Power BI · Power Query · DAX · Python · SQL · Tableau · Star Schema · ETL.',
+    ],
+    stack: ['Power BI', 'Power Query', 'DAX', 'Python', 'SQL', 'Tableau', 'Star Schema', 'ETL'],
+  },
+  {
     title: 'UK Supply Chain Disruption Tracker',
     tag: 'Business Analytics · Forecasting',
     year: 'May 2026',
@@ -50,25 +65,9 @@ const PROJECTS = [
     link: 'https://github.com/angelvbenit/uk-supply-chain-disruption-tracker',
     bullets: [
       'Engineered an end-to-end data pipeline ingesting 300k+ records from four UK government sources (ONS, HMRC, DfT) with checkpoint recovery & OData pagination.',
-      'Built a composite economic model using min-max scaling & weighted averages to produce a unified monthly "Disruption Score" (0–100).',
       'Trained & validated an ARIMA time-series model achieving 2.94% MAPE on a 12-month held-out test set.',
-      'Designed a 2-page interactive Power BI dashboard with DAX measures, temporal era slicers, and a localised heatmap.',
     ],
     stack: ['Python', 'ARIMA', 'Power BI', 'DAX', 'ONS API', 'OData'],
-  },
-  {
-    title: 'Global Restaurant Analytics Dashboard',
-    tag: 'BI · Power BI',
-    year: 'May 2026',
-    type: 'Zomato Network',
-    image: '/projects/project2.gif',
-    link: 'https://github.com/angelvbenit/zomato-analytics-powerbi',
-    bullets: [
-      'Engineered a multi-source ETL pipeline & Star Schema in Power Query; normalised tables, cleaned nulls, built a DAX-driven Calendar dimension.',
-      'Developed CALCULATE, DIVIDE & complex SWITCH measures for dynamic price buckets and engagement metrics.',
-      'Designed a dark-theme 2-page UI with KPI ribbon, geospatial maps & scatter plots.',
-    ],
-    stack: ['Power BI', 'Power Query', 'DAX', 'Star Schema', 'ETL'],
   },
   {
     title: 'Sales Trend Analysis & Forecasting',
