@@ -17,15 +17,21 @@ const SKILLS = ['Python', 'SQL', 'Advanced Excel', 'Power BI', 'Tableau']
 
 const EDUCATION = [
   {
+    degree: 'MSc Business Analytics',
+    institution: 'University of Stirling',
+    year: 'Expected 2027',
+    detail: 'Statistical & Predictive Analytics, Text Analytics, Machine Learning, Simulation, Corporate Finance, Data Ethics',
+  },
+  {
     degree: 'Post Graduate Diploma in Management Analytics',
-    institution: 'Mount Carmel College Autonomous',
-    year: 'Graduated 2024',
+    institution: 'Mount Carmel College, Bangalore',
+    year: 'Graduated May 2024',
     detail: 'Specialisation in Business Analytics, Data Strategy & Management Intelligence',
   },
   {
     degree: 'BE in Computer Science',
-    institution: 'Cambridge Institute of Technology',
-    year: 'Graduated 2023',
+    institution: 'Cambridge Institute of Technology, Bangalore',
+    year: 'Graduated May 2023',
     detail: 'Foundations in Algorithms, AI, Database Systems & Software Engineering',
   },
 ]
