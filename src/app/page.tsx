@@ -48,6 +48,21 @@ const CERTIFICATIONS = [
 
 const PROJECTS = [
   {
+    title: 'Zomato Global Restaurant Analytics',
+    tag: 'SQL · Excel · Power BI · Tableau',
+    year: 'May 2026',
+    type: 'End-to-End Multi-Tool Analysis',
+    image: '/projects/project2.gif',
+    link: 'https://github.com/angelvbenit/zomato-analytics',
+    bullets: [
+      'Comprehensive end-to-end analysis of 9,551 restaurants across 15 countries using four industry-standard tools: Advanced Excel, MySQL, Power BI, and Tableau — each tackling the same dataset from a different analytical angle.',
+      'Built a Star Schema data model in Power BI with full ETL via Power Query; normalised 15+ currencies to USD, reconstructed split date columns, and authored advanced DAX measures including Price Buckets, % Table Booking, and Financial Year time intelligence.',
+      'Wrote structured MySQL queries for relational exploration: top-rated restaurants by votes, city-level aggregations, average price rankings, and RANK() window functions for competitive benchmarking.',
+      'Designed an interactive Tableau dashboard (live on Tableau Public) and an Excel pivot dashboard — both tracking KPIs: 2.89 avg rating, $10.09 avg cost, 25.66% online delivery adoption, and 12.12% table booking rate.',
+    ],
+    stack: ['MySQL', 'Advanced Excel', 'Power BI', 'DAX', 'Power Query', 'Tableau', 'Star Schema', 'ETL'],
+  },
+  {
     title: 'UK Supply Chain Disruption Tracker',
     tag: 'Business Analytics · Forecasting',
     year: 'May 2026',
@@ -56,25 +71,9 @@ const PROJECTS = [
     link: 'https://github.com/angelvbenit/uk-supply-chain-disruption-tracker',
     bullets: [
       'Engineered an end-to-end data pipeline ingesting 300k+ records from four UK government sources (ONS, HMRC, DfT) with checkpoint recovery & OData pagination.',
-      'Built a composite economic model using min-max scaling & weighted averages to produce a unified monthly "Disruption Score" (0–100).',
       'Trained & validated an ARIMA time-series model achieving 2.94% MAPE on a 12-month held-out test set.',
-      'Designed a 2-page interactive Power BI dashboard with DAX measures, temporal era slicers, and a localised heatmap.',
     ],
     stack: ['Python', 'ARIMA', 'Power BI', 'DAX', 'ONS API', 'OData'],
-  },
-  {
-    title: 'Global Restaurant Analytics Dashboard',
-    tag: 'BI · Power BI',
-    year: 'May 2026',
-    type: 'Zomato Network',
-    image: '/projects/project2.gif',
-    link: 'https://github.com/angelvbenit/zomato-analytics-powerbi',
-    bullets: [
-      'Engineered a multi-source ETL pipeline & Star Schema in Power Query; normalised tables, cleaned nulls, built a DAX-driven Calendar dimension.',
-      'Developed CALCULATE, DIVIDE & complex SWITCH measures for dynamic price buckets and engagement metrics.',
-      'Designed a dark-theme 2-page UI with KPI ribbon, geospatial maps & scatter plots.',
-    ],
-    stack: ['Power BI', 'Power Query', 'DAX', 'Star Schema', 'ETL'],
   },
   {
     title: 'Sales Trend Analysis & Forecasting',
@@ -277,7 +276,7 @@ function Nav({ active }: { active: string }) {
         height: '72px', display: 'flex', alignItems: 'center', justifyContent: 'flex-end',
       }}>
         {/* Desktop nav */}
-        <ul style={{ display: 'flex', alignItems: 'center', gap: '36px', listStyle: 'none' }} className="hidden md:flex">
+        <ul style={{ alignItems: 'center', gap: '36px', listStyle: 'none' }} className="hidden md:flex">
           {NAV_ITEMS.map(item => {
             const isActive = active === item.id
             return (
@@ -429,8 +428,6 @@ function ProgressBar({ progress }: { progress: number }) {
 
 /* ─── SECTION: ABOUT ────────────────────────────────────────────────── */
 function SectionAbout() {
-  const [polaroidHovered, setPolaroidHovered] = useState(false)
-
   return (
     <section
       id="about"
@@ -446,162 +443,140 @@ function SectionAbout() {
         padding: '0 24px', position: 'relative', zIndex: 10,
       }}>
 
-        {/* ── Responsive grid: stacks on mobile, side-by-side on desktop ── */}
+        {/* ── Centered text layout (no images/frames) ── */}
         <div style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
-          gap: '48px',
+          display: 'flex',
+          flexDirection: 'column',
           alignItems: 'center',
+          justifyContent: 'center',
         }}>
 
-          {/* LEFT — text */}
-          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center' }}>
-
-            <div className="reveal delay-100" style={{ marginBottom: '24px', width: '100%', display: 'flex', justifyContent: 'center' }}>
-              <h1 style={{
-                fontFamily: "'Cormorant Garamond', serif",
-                fontWeight: 500,
-                fontSize: 'clamp(1.8rem, 5vw, 3.5rem)',
-                lineHeight: 1.1,
-                letterSpacing: '-0.01em',
-                color: 'var(--text)',
-                margin: 0,
-              }}>
-                Angel Benit Veronica J.
-              </h1>
-            </div>
-
-            <div className="reveal delay-300 rule-gold" style={{ width: '100%', maxWidth: '440px', marginBottom: '32px' }} />
-
-            <p className="reveal delay-400" style={{
+          <div className="reveal delay-100" style={{ marginBottom: '16px', width: '100%', display: 'flex', justifyContent: 'center' }}>
+            <h1 style={{
               fontFamily: "'Cormorant Garamond', serif",
-              fontWeight: 400,
-              fontSize: 'clamp(1.05rem, 2vw, 1.45rem)',
-              lineHeight: 1.75,
-              letterSpacing: '0.03em',
-              color: 'var(--text-dim)',
-              maxWidth: '540px',
-              marginBottom: '36px',
+              fontWeight: 500,
+              fontSize: 'clamp(2rem, 6vw, 4.2rem)',
+              lineHeight: 1.1,
+              letterSpacing: '-0.01em',
+              color: 'var(--text)',
+              margin: 0,
+              textAlign: 'center',
             }}>
-              Bridging the gap between raw data and business strategy. I translate complex numbers into clear, actionable insights with the precision of a scientist and the eye of a designer.
-            </p>
-
-            {/* Skill tags */}
-            <div className="reveal delay-500" style={{
-              display: 'flex', flexWrap: 'wrap', gap: '10px',
-              justifyContent: 'center', marginBottom: '40px',
-            }}>
-              {SKILLS.map(tag => (
-                <span
-                  key={tag}
-                  style={{
-                    fontFamily: 'Manrope, sans-serif',
-                    fontSize: 'clamp(11px, 1.2vw, 13px)',
-                    fontWeight: 500,
-                    letterSpacing: '0.18em',
-                    textTransform: 'uppercase',
-                    padding: '8px 18px',
-                    border: '0.5px solid rgba(139, 99, 72, 0.4)',
-                    color: 'var(--text-dim)',
-                    background: 'transparent',
-                    transition: 'all 0.3s ease',
-                    cursor: 'pointer',
-                  }}
-                  onMouseEnter={e => {
-                    e.currentTarget.style.backgroundColor = '#2A1B18'
-                    e.currentTarget.style.color = '#EDE0D6'
-                    e.currentTarget.style.borderColor = 'var(--gold)'
-                  }}
-                  onMouseLeave={e => {
-                    e.currentTarget.style.backgroundColor = 'transparent'
-                    e.currentTarget.style.color = 'var(--text-dim)'
-                    e.currentTarget.style.borderColor = 'rgba(139, 99, 72, 0.4)'
-                  }}
-                >
-                  {tag}
-                </span>
-              ))}
-            </div>
-
-            {/* Contact links */}
-            <div className="reveal delay-600" style={{
-              display: 'flex', flexWrap: 'wrap',
-              justifyContent: 'center', alignItems: 'center', gap: '20px',
-            }}>
-              {[
-                { label: 'angelvbenit@gmail.com', href: 'https://mail.google.com/mail/?view=cm&to=angelvbenit@gmail.com' },
-                { label: 'LinkedIn ↗', href: 'https://linkedin.com/in/angelvbenit/' },
-                { label: 'Medium ↗', href: 'https://medium.com/@angelvbenit' },
-                { label: 'GitHub ↗', href: 'https://github.com/angelvbenit' },
-              ].map((l, i) => (
-                <a
-                  key={i}
-                  href={l.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  style={{
-                    fontFamily: 'JetBrains Mono, monospace',
-                    fontSize: 'clamp(10px, 1.1vw, 11px)',
-                    fontWeight: 600,
-                    letterSpacing: '0.18em',
-                    textTransform: 'uppercase',
-                    color: 'var(--gold-dim)',
-                    textDecoration: 'none',
-                    transition: 'color 0.3s',
-                  }}
-                  onMouseEnter={e => (e.currentTarget.style.color = 'var(--gold-bright)')}
-                  onMouseLeave={e => (e.currentTarget.style.color = 'var(--gold-dim)')}
-                >
-                  {l.label}
-                </a>
-              ))}
-            </div>
+              Angel Benit Veronica J.
+            </h1>
           </div>
 
-          {/* RIGHT — Polaroid photo with hover rotate */}
-          {/*
-            Save your photo to: /public/me/photo.jpeg
-            Supported formats: .jpg .jpeg .png .webp
-            Change "photo.jpeg" below if your filename differs.
-          */}
-          <div
-            className="reveal delay-300"
-            style={{ display: 'flex', justifyContent: 'center', alignItems: 'center' }}
-          >
-            <div
-              onMouseEnter={() => setPolaroidHovered(true)}
-              onMouseLeave={() => setPolaroidHovered(false)}
-              style={{
-                position: 'relative',
-                padding: '16px 16px 50px 16px',
-                background: '#FDFCF0',
-                boxShadow: polaroidHovered
-                  ? '0 40px 80px -12px rgba(42, 27, 24, 0.22), 0 12px 24px -5px rgba(0,0,0,0.1)'
-                  : '0 30px 60px -12px rgba(42, 27, 24, 0.15), 0 8px 16px -5px rgba(0,0,0,0.08)',
-                borderRadius: '2px',
-                transform: polaroidHovered ? 'rotate(0deg) translateY(-4px)' : 'rotate(1deg)',
-                transition: 'transform 0.5s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.5s ease',
-                cursor: 'default',
-                maxWidth: '300px',
-                width: '100%',
-              }}
-            >
-              <div style={{
-                position: 'relative',
-                width: '100%',
-                paddingBottom: '130%', /* aspect ratio ~3:4 */
-                overflow: 'hidden',
-                border: '1px solid rgba(0,0,0,0.04)',
-              }}>
-                <Image
-                  src="/me/photo.jpeg"
-                  alt="Angel Benit Veronica J."
-                  fill
-                  style={{ objectFit: 'cover', objectPosition: 'center top' }}
-                  priority
-                />
-              </div>
-            </div>
+          {/* Magazine-style Subtitle with Flanking Ornaments */}
+          <div className="reveal delay-200" style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            gap: '12px',
+            width: '100%',
+            maxWidth: '680px',
+            marginBottom: '36px'
+          }}>
+            <div style={{ flex: 1, height: '1px', background: 'rgba(160,112,80,0.4)' }} />
+            <span style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: '1.2rem', color: 'var(--gold)', lineHeight: 1 }}>⚜</span>
+            <span style={{
+              fontFamily: 'Manrope, sans-serif',
+              fontSize: 'clamp(10px, 1.2vw, 13px)',
+              fontWeight: 600,
+              letterSpacing: '0.18em',
+              textTransform: 'uppercase',
+              color: 'var(--gold-dim)',
+              whiteSpace: 'nowrap',
+              padding: '0 6px'
+            }}>
+              Data Analytics & Business Intelligence Enthusiast
+            </span>
+            <span style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: '1.2rem', color: 'var(--gold)', lineHeight: 1 }}>⚜</span>
+            <div style={{ flex: 1, height: '1px', background: 'rgba(160,112,80,0.4)' }} />
+          </div>
+
+          <p className="reveal delay-400" style={{
+            fontFamily: "'Cormorant Garamond', serif",
+            fontWeight: 400,
+            fontSize: 'clamp(1.1rem, 2.2vw, 1.55rem)',
+            lineHeight: 1.75,
+            letterSpacing: '0.03em',
+            color: 'var(--text-dim)',
+            maxWidth: '680px',
+            marginBottom: '42px',
+            textAlign: 'center',
+          }}>
+            Bridging the gap between raw data and business strategy. I translate complex numbers into clear, actionable insights with the precision of a scientist and the eye of a designer.
+          </p>
+
+          {/* Skill tags */}
+          <div className="reveal delay-500" style={{
+            display: 'flex', flexWrap: 'wrap', gap: '12px',
+            justifyContent: 'center', marginBottom: '48px', maxWidth: '800px',
+          }}>
+            {SKILLS.map(tag => (
+              <span
+                key={tag}
+                style={{
+                  fontFamily: 'Manrope, sans-serif',
+                  fontSize: 'clamp(11px, 1.2vw, 13px)',
+                  fontWeight: 500,
+                  letterSpacing: '0.18em',
+                  textTransform: 'uppercase',
+                  padding: '10px 20px',
+                  border: '0.5px solid rgba(139, 99, 72, 0.4)',
+                  color: 'var(--text-dim)',
+                  background: 'transparent',
+                  transition: 'all 0.3s ease',
+                  cursor: 'pointer',
+                }}
+                onMouseEnter={e => {
+                  e.currentTarget.style.backgroundColor = '#2A1B18'
+                  e.currentTarget.style.color = '#EDE0D6'
+                  e.currentTarget.style.borderColor = 'var(--gold)'
+                }}
+                onMouseLeave={e => {
+                  e.currentTarget.style.backgroundColor = 'transparent'
+                  e.currentTarget.style.color = 'var(--text-dim)'
+                  e.currentTarget.style.borderColor = 'rgba(139, 99, 72, 0.4)'
+                }}
+              >
+                {tag}
+              </span>
+            ))}
+          </div>
+
+          {/* Contact links */}
+          <div className="reveal delay-600" style={{
+            display: 'flex', flexWrap: 'wrap',
+            justifyContent: 'center', alignItems: 'center', gap: '24px',
+          }}>
+            {[
+              { label: 'angelvbenit@gmail.com', href: 'https://mail.google.com/mail/?view=cm&to=angelvbenit@gmail.com' },
+              { label: 'LinkedIn ↗', href: 'https://linkedin.com/in/angelvbenit/' },
+              { label: 'Medium ↗', href: 'https://medium.com/@angelvbenit' },
+              { label: 'GitHub ↗', href: 'https://github.com/angelvbenit' },
+            ].map((l, i) => (
+              <a
+                key={i}
+                href={l.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{
+                  fontFamily: 'JetBrains Mono, monospace',
+                  fontSize: 'clamp(11px, 1.2vw, 12px)',
+                  fontWeight: 600,
+                  letterSpacing: '0.18em',
+                  textTransform: 'uppercase',
+                  color: 'var(--gold-dim)',
+                  textDecoration: 'none',
+                  transition: 'color 0.3s',
+                }}
+                onMouseEnter={e => (e.currentTarget.style.color = 'var(--gold-bright)')}
+                onMouseLeave={e => (e.currentTarget.style.color = 'var(--gold-dim)')}
+              >
+                {l.label}
+              </a>
+            ))}
           </div>
 
         </div>
@@ -1029,87 +1004,41 @@ function SectionExperience() {
 
 /* ─── SECTION: PERSONAL ─────────────────────────────────────────────── */
 function SectionPersonal() {
-  // Updated to 10 artworks — save art9.jpg and art10.jpg to /public/artwork/
   const artworks = Array.from({ length: 10 }, (_, i) => ({ src: `/artwork/art${i + 1}.jpg`, index: i + 1 }))
   const [lightboxImg, setLightboxImg] = useState<string | null>(null)
-  const [personalPolaroidHovered, setPersonalPolaroidHovered] = useState(false)
 
   return (
     <section id="personal" className="section-full" style={{ padding: '20px 0 80px', position: 'relative' }}>
       <SectionLabel label="Personal" />
       <div style={{ maxWidth: '1280px', margin: '0 auto', padding: '0 24px', position: 'relative', zIndex: 10 }}>
 
-        {/*
-          ── "Beyond the data" layout ──────────────────────────────────
-          LEFT half:  heading + polaroid photo stacked vertically
-          RIGHT half: three bio paragraphs
-          On mobile both columns stack into one.
-
-          Save your personal photo to: /public/me/personal.jpg
-          (change the src below if your filename differs)
-        */}
         <div
           className="reveal"
           style={{
             display: 'grid',
             gridTemplateColumns: '1fr 1.5fr',
             gap: '64px',
-            alignItems: 'start',
+            alignItems: 'center', // Aligns items vertically in the middle
             marginBottom: '72px',
           }}
         >
-          {/* ── LEFT: heading + polaroid, centred within the column ── */}
-          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '36px' }}>
+          {/* ── LEFT: heading only (vertically middle, horizontally left aligned) ── */}
+          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }}>
             <h2 style={{
               fontFamily: "'Cormorant Garamond', serif",
               fontWeight: 700,
               fontSize: 'clamp(2.4rem, 5vw, 4.2rem)',
               lineHeight: 0.95,
               color: 'var(--text)',
-              textAlign: 'center',
+              textAlign: 'left',
             }}>
               Beyond<br />
               <em style={{ fontStyle: 'italic', color: 'var(--gold)', fontWeight: 400 }}>the data.</em> 🤍
             </h2>
-
-            {/* Polaroid photo */}
-            <div
-              onMouseEnter={() => setPersonalPolaroidHovered(true)}
-              onMouseLeave={() => setPersonalPolaroidHovered(false)}
-              style={{
-                position: 'relative',
-                padding: '12px 12px 40px 12px',
-                background: '#FDFCF0',
-                boxShadow: personalPolaroidHovered
-                  ? '0 36px 72px -12px rgba(42, 27, 24, 0.22), 0 10px 20px -5px rgba(0,0,0,0.1)'
-                  : '0 24px 56px -12px rgba(42, 27, 24, 0.18), 0 7px 14px -5px rgba(0,0,0,0.08)',
-                borderRadius: '2px',
-                transform: personalPolaroidHovered ? 'rotate(0deg) translateY(-4px)' : 'rotate(-0.8deg)',
-                transition: 'transform 0.5s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.5s ease',
-                // Smaller than the About polaroid — fits neatly under the heading
-                maxWidth: '240px',
-                width: '100%',
-              }}
-            >
-              <div style={{
-                position: 'relative',
-                width: '100%',
-                paddingBottom: '125%',
-                overflow: 'hidden',
-                border: '1px solid rgba(0,0,0,0.04)',
-              }}>
-                <Image
-                  src="/me/personal.jpg"
-                  alt="Angel Benit Veronica J."
-                  fill
-                  style={{ objectFit: 'cover', objectPosition: 'center top' }}
-                />
-              </div>
-            </div>
           </div>
 
           {/* ── RIGHT: bio paragraphs ── */}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '22px', paddingTop: '8px' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '22px' }}>
             <p style={{ fontFamily: 'Manrope, sans-serif', fontSize: 'clamp(14px, 1.5vw, 16px)', lineHeight: 1.95, fontWeight: 400, color: 'var(--text-dim)' }}>
               I truly believe that precision in thought creates so much elegance in action. Data is my favourite instrument, but curiosity is always my conductor. When I'm stepping away from SQL queries, Excel, and Power BI dashboards, you'll usually find me sketching graphite portraits, bringing the same thoughtful, unhurried attention to detail to my art as I do to a well-reasoned business analysis.
             </p>
@@ -1140,14 +1069,9 @@ function SectionPersonal() {
           </div>
         </div>
 
-        {/* Artwork grid — 10 pieces, 5-col on desktop, 2-col on mobile */}
+        {/* Artwork grid */}
         <div className="reveal">
           <h4 style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: 'clamp(1.4rem, 2.5vw, 2.2rem)', fontWeight: 700, color: 'var(--text)', marginBottom: '28px', textAlign: 'center' }}>Portraits & Fine Art Portfolio</h4>
-          {/*
-            Add artwork images to /public/artwork/
-            Name them: art1.jpg, art2.jpg ... art10.jpg
-            Clicking any image opens it in a lightbox
-          */}
           <div style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(auto-fill, minmax(180px, 1fr))',
@@ -1222,7 +1146,6 @@ function SectionPersonal() {
     </section>
   )
 }
-
 
 /* ─── SECTION: CONTACT ──────────────────────────────────────────────── */
 function SectionContact() {
@@ -1344,10 +1267,6 @@ export default function Home() {
         @media (max-width: 640px) {
           #about > div > div {
             grid-template-columns: 1fr !important;
-          }
-          /* Polaroid fills more width on mobile */
-          #about .polaroid-wrapper {
-            max-width: 260px !important;
           }
         }
  
